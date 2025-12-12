@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Список животных{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>Животные</h1>
+
+    <ul>
+        {% for animal in animals %}
+    <li>
+        <strong>Имя:</strong> {{ animal.name }} |
+        <strong>Возраст:</strong> {{ animal.age }} |
+        <strong>Порода:</strong> {{ animal.breed }} |
+        <strong>Хозяин:</strong> {{ animal.owner }} |
+        <strong>Вид:</strong> {{ animal.species }}
+
+        {% if user.is_authenticated %}
+            {% if user == animal.owner or user.is_superuser %}
+                <a href="{% url 'animal_update' animal.pk %}" class="button">Редактировать</a>
+        <a href="{% url 'animal_delete' animal.pk %}" class="button">Удалить</a>
+            {% endif %}
+        {% endif %}
+    </li>
+{% empty %}
+    <li>Животных пока нет</li>
+{% endfor %}
+
+    </ul>
+</div>
+{% endblock %}
+

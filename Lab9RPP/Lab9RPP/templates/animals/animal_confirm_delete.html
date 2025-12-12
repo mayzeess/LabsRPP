@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}Удаление животного{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>Удалить животное: {{ animal.name }}?</h1>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Удалить</button>
+        <a href="{% url 'animal_list' %}" class="button">Отмена</a>
+    </form>
+</div>
+{% endblock %}

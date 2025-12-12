@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+    depends_on:
+      - db
+    environment:
+      - POSTGRES_DB=labdb
+      - POSTGRES_USER=labuser
+      - POSTGRES_PASSWORD=labpass
+      - DB_HOST=db
+      - DB_PORT=5432
+
+  db:
+    image: postgres:14.11
+    restart: always
+    environment:
+      POSTGRES_DB: labdb
+      POSTGRES_USER: labuser
+      POSTGRES_PASSWORD: labpass
+    volumes:
+      - postgres_data:/var/lib/postgresql/data/
+
+volumes:
+  postgres_data:

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}Выход{% endblock %}
+
+{% block content %}
+  <h2>Выход из аккаунта</h2>
+  <p>Вы действительно хотите выйти?</p>
+
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit">Выйти</button>
+    <a href="{% url 'animal_list' %}">Отмена</a>
+  </form>
+{% endblock %}
