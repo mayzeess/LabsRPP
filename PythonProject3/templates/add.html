@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Добавить животное</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h1>Добавление животного</h1>
+    <form method="post" action="/add">
+        <input type="text" name="name" placeholder="Кличка" required>
+        <input type="text" name="breed" placeholder="Порода" required>
+        <input type="text" name="age" placeholder="Возраст" required>
+        <input type="submit" value="Добавить">
+    </form>
+    <a href="/" class="btn end">← Назад</a>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h1>Список животных</h1>
+    <a href="/add" class="btn add">Добавить животное</a>
+    <table>
+        <tr><th>ID</th><th>Кличка</th><th>Порода</th><th>Возраст</th><th>Действия</th></tr>
+        {{ animal_rows }}
+    </table>
+</body>
+</html>

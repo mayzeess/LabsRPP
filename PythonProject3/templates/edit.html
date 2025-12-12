@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Редактировать животное</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h1>Редактирование животного</h1>
+    <form method="post" action="/edit?id={{ id }}">
+        <input type="text" name="name" value="{{ name }}" required>
+        <input type="text" name="breed" value="{{ breed }}" required>
+        <input type="text" name="age" value="{{ age }}" required>
+        <input type="submit" value="Сохранить">
+    </form>
+    <a href="/" class="btn end">← Назад</a>
+</body>
+</html>
